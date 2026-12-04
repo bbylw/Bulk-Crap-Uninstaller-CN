@@ -1092,7 +1092,7 @@
     <div class="topbar">
         <div class="topbar-inner">
             <div class="topbar-left">
-                <span class="topbar-item"><span class="status-dot"></span> BCU <span data-version>v6.2</span> · LATEST</span>
+                <span class="topbar-item"><span class="status-dot"></span> BCU <span data-version>v6.3</span> · LATEST</span>
                 <span class="topbar-item dim">WINDOWS · .NET 8</span>
                 <span class="topbar-item dim">APACHE 2.0</span>
             </div>
@@ -1120,7 +1120,7 @@
                 <li><a href="#requirements">要求</a></li>
                 <li><a href="#contribute">贡献</a></li>
             </ul>
-            <a href="#download" class="nav-cta" data-version>下载 v6.2</a>
+            <a href="#download" class="nav-cta" data-version>下载 v6.3</a>
         </div>
     </nav>
 
@@ -1167,7 +1167,7 @@
                     <div class="spec-row">
                         <span class="spec-num">01</span>
                         <span class="spec-label">最新版本</span>
-                        <span class="spec-value" data-version>v6.2</span>
+                        <span class="spec-value" data-version>v6.3</span>
                     </div>
                     <div class="spec-row">
                         <span class="spec-num">02</span>
@@ -1436,8 +1436,8 @@
                 <div class="sources-label">// 镜像源</div>
                 <div class="sources-list">
                     <a href="https://dappcdn.com/download/utilities/bulk-crap-uninstaller" target="_blank">↓ dAppCDN</a>
-                    <a href="https://www.fosshub.com/Bulk-Crap-Uninstaller.html" target="_blank">↓ FossHub</a>
                     <a href="https://sourceforge.net/projects/bulk-crap-uninstaller/" target="_blank">↓ SourceForge</a>
+                    <a href="https://www.fosshub.com/Bulk-Crap-Uninstaller.html" target="_blank">↓ FossHub</a>
                     <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/actions/workflows/ci.yaml" target="_blank">↓ 每日构建版</a>
                 </div>
             </div>
@@ -1456,14 +1456,14 @@
 
             <div class="req-grid">
                 <div class="req-card reveal">
-                    <div class="req-version" data-version>VERSION · V6.2 · LATEST</div>
+                    <div class="req-version" data-version>VERSION · V6.3 · LATEST</div>
                     <h3>BCU <span class="italic">v6</span></h3>
                     <ul class="req-list">
                         <li><span><strong>最低操作系统</strong>Windows 10</span></li>
                         <li><span><strong>运行时</strong>.NET 8 桌面运行时（便携版不需要）</span></li>
                         <li><span><strong>注意</strong>由于支持的系统都没有 x86 版本，v6 不再包含 x86 构建</span></li>
                     </ul>
-                    <div class="req-foot">// 自 <span data-version>v6.2</span> 起进入现代 .NET 时代</div>
+                    <div class="req-foot">// 自 <span data-version>v6.3</span> 起进入现代 .NET 时代</div>
                 </div>
 
                 <div class="req-card reveal" data-delay="1">
@@ -1580,9 +1580,9 @@
                 });
                 if (!res.ok) throw new Error('GitHub API ' + res.status);
                 const data = await res.json();
-                const tag = (data.tag_name || '').replace(/^v/i, ''); // 6.2
+                const tag = (data.tag_name || '').replace(/^v/i, ''); // 6.3
                 if (!tag) return;
-                const versionTag = 'v' + tag; // v6.2
+                const versionTag = 'v' + tag; // v6.3
                 targets.forEach(el => {
                     el.textContent = el.textContent.replace(/v\d+(\.\d+)*/i, versionTag);
                 });

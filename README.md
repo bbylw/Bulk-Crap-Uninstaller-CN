@@ -18,8 +18,8 @@ Bulk Crap Uninstaller 采用 Apache 2.0 开源许可证，只要遵守许可证�
 ## 下载
 您可以从发布页面获取最新版本。或者，您也可以从以下任一站点下载：
 - [从 dAppCDN 下载](https://dappcdn.com/download/utilities/bulk-crap-uninstaller)
-- [从 FossHub 下载](https://www.fosshub.com/Bulk-Crap-Uninstaller.html)
 - [从 SourceForge 下载](https://sourceforge.net/projects/bulk-crap-uninstaller/)
+- [从 FossHub 下载](https://www.fosshub.com/Bulk-Crap-Uninstaller.html)
 
 #### 不同版本有什么区别？
 - 安装版（Setup）- 将 BCU 作为普通应用程序安装。如果您的系统缺少所需的 .NET 运行时，它也会自动安装。
