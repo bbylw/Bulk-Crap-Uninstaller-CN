@@ -3,8 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4efe6">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>BCUninstaller — 批量卸载 · 极致干净</title>
     <meta name="description" content="Bulk Crap Uninstaller (BCUninstaller) — 开源免费的 Windows 批量卸载工具。清理残留、检测孤立应用、批量静默卸载。">
+    <link rel="canonical" href="https://bcuninstaller.ndjp.net/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BCUninstaller">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="BCUninstaller — 批量卸载 · 极致干净">
+    <meta property="og:description" content="开源免费的 Windows 批量卸载工具。清理残留、检测孤立应用、批量静默卸载。">
+    <meta property="og:url" content="https://bcuninstaller.ndjp.net/">
+    <meta property="og:image" content="https://bcuninstaller.github.io/Bulk-Crap-Uninstaller/assets/1.png">
+    <meta property="og:image:alt" content="BCUninstaller 批量卸载工具界面截图">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BCUninstaller — 批量卸载 · 极致干净">
+    <meta name="twitter:description" content="开源免费的 Windows 批量卸载工具。清理残留、检测孤立应用、批量静默卸载。">
+    <meta name="twitter:image" content="https://bcuninstaller.github.io/Bulk-Crap-Uninstaller/assets/1.png">
+    <meta name="twitter:image:alt" content="BCUninstaller 批量卸载工具界面截图">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,19 +32,21 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="cursor" id="cursor"></div>
+    <a class="skip-link" href="#content">跳到主要内容</a>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
 
+    <header class="site-header">
     <!-- 顶部状态条 -->
     <div class="topbar">
         <div class="topbar-inner">
             <div class="topbar-left">
-                <span class="topbar-item"><span class="status-dot"></span> BCU <span data-version>v6.3</span> · LATEST</span>
+                <span class="topbar-item"><span class="status-dot" aria-hidden="true"></span> BCU <span data-version>v6.3</span> · LATEST</span>
                 <span class="topbar-item dim">WINDOWS · .NET 8</span>
                 <span class="topbar-item dim">APACHE 2.0</span>
             </div>
             <div class="topbar-right">
                 <span class="topbar-item dim">SYS</span>
-                <span class="topbar-item" id="liveTime">--:--:--</span>
+                <span class="topbar-item" id="liveTime" aria-hidden="true">--:--:--</span>
             </div>
         </div>
     </div>
@@ -34,42 +54,49 @@
     <!-- 导航 -->
     <nav class="nav">
         <div class="nav-inner">
-            <a href="#home" class="logo">
+            <a href="#home" class="logo" aria-label="BCUninstaller 首页">
                 <div class="logo-mark">BCU</div>
                 <div class="logo-text">
                     BCUninstaller
                     <small>BULK · CRAP · UNINSTALLER</small>
                 </div>
             </a>
-            <ul class="nav-menu">
-                <li><a href="#about">关于</a></li>
-                <li><a href="#features">功能</a></li>
-                <li><a href="#download">下载</a></li>
-                <li><a href="#requirements">要求</a></li>
-                <li><a href="#contribute">贡献</a></li>
-            </ul>
+            <div class="nav-links">
+                <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">菜单</button>
+                <ul id="site-menu" class="nav-menu" role="list">
+                    <li><a href="#about">关于</a></li>
+                    <li><a href="#features">功能</a></li>
+                    <li><a href="#download">下载</a></li>
+                    <li><a href="#requirements">要求</a></li>
+                    <li><a href="#contribute">贡献</a></li>
+                </ul>
+            </div>
             <a href="#download" class="nav-cta" data-version>下载 v6.3</a>
         </div>
     </nav>
+    </header>
 
     <!-- 跑马灯 -->
-    <div class="marquee">
+    <div class="marquee" id="marquee">
         <div class="marquee-track">
             <span>开源免费</span>
             <span>批量静默卸载</span>
             <span>残留清理</span>
             <span>多平台兼容</span>
             <span>Steam / Microsoft Store / NSIS / InnoSetup</span>
-            <span>开源免费</span>
-            <span>批量静默卸载</span>
-            <span>残留清理</span>
-            <span>多平台兼容</span>
-            <span>Steam / Microsoft Store / NSIS / InnoSetup</span>
+            <span aria-hidden="true">开源免费</span>
+            <span aria-hidden="true">批量静默卸载</span>
+            <span aria-hidden="true">残留清理</span>
+            <span aria-hidden="true">多平台兼容</span>
+            <span aria-hidden="true">Steam / Microsoft Store / NSIS / InnoSetup</span>
         </div>
+        <button class="marquee-toggle" type="button" aria-controls="marquee">暂停</button>
     </div>
 
+    <main id="content" tabindex="-1">
+
     <!-- Hero -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" tabindex="-1">
         <div class="hero-grid"></div>
         <div class="hero-inner">
             <div>
@@ -127,7 +154,7 @@
     </section>
 
     <!-- About -->
-    <section class="about" id="about">
+    <section class="about" id="about" tabindex="-1">
         <div class="container">
             <div class="section-head reveal">
                 <div class="section-num">// 01 — ABOUT</div>
@@ -176,7 +203,7 @@
     </section>
 
     <!-- Features -->
-    <section class="features" id="features">
+    <section class="features" id="features" tabindex="-1">
         <div class="container">
             <div class="section-head reveal">
                 <div class="section-num">// 02 — CAPABILITIES</div>
@@ -191,7 +218,7 @@
                     <div class="feature-head">
                         <span class="feature-num">F·01</span>
                         <div class="feature-icon">
-                            <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="2"/><path d="M14 24h20M24 14v20"/></svg>
+                            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2"/><path d="M14 24h20M24 14v20"/></svg>
                         </div>
                     </div>
                     <div>
@@ -204,7 +231,7 @@
                     <div class="feature-head">
                         <span class="feature-num">F·02</span>
                         <div class="feature-icon">
-                            <svg viewBox="0 0 48 48"><path d="M8 16l16-8 16 8v16l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v16"/></svg>
+                            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 16l16-8 16 8v16l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v16"/></svg>
                         </div>
                     </div>
                     <div>
@@ -217,7 +244,7 @@
                     <div class="feature-head">
                         <span class="feature-num">F·03</span>
                         <div class="feature-icon">
-                            <svg viewBox="0 0 48 48"><path d="M24 4l6 12 14 2-10 10 2 14-12-6-12 6 2-14L4 18l14-2z"/></svg>
+                            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4l6 12 14 2-10 10 2 14-12-6-12 6 2-14L4 18l14-2z"/></svg>
                         </div>
                     </div>
                     <div>
@@ -230,7 +257,7 @@
                     <div class="feature-head">
                         <span class="feature-num">F·04</span>
                         <div class="feature-icon">
-                            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M20 16l-2 16M28 16l2 16M16 22h16M16 30h16"/></svg>
+                            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16"/><path d="M20 16l-2 16M28 16l2 16M16 22h16M16 30h16"/></svg>
                         </div>
                     </div>
                     <div>
@@ -243,7 +270,7 @@
                     <div class="feature-head">
                         <span class="feature-num">F·05</span>
                         <div class="feature-icon">
-                            <svg viewBox="0 0 48 48"><path d="M10 14h28v24H10z"/><path d="M18 22h12M18 28h12M18 34h8"/></svg>
+                            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 14h28v24H10z"/><path d="M18 22h12M18 28h12M18 34h8"/></svg>
                         </div>
                     </div>
                     <div>
@@ -256,7 +283,7 @@
                     <div class="feature-head">
                         <span class="feature-num">F·06</span>
                         <div class="feature-icon">
-                            <svg viewBox="0 0 48 48"><path d="M8 24h32M24 8v32"/><circle cx="24" cy="24" r="20"/></svg>
+                            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 24h32M24 8v32"/><circle cx="24" cy="24" r="20"/></svg>
                         </div>
                     </div>
                     <div>
@@ -282,7 +309,7 @@
                 <div class="terminal-text reveal">
                     <h3>从检测到清理，<span class="italic">全流程</span>可控。</h3>
                     <p>BCU 不只是卸载器 —— 它是一套完整的应用生命周期管理工具。</p>
-                    <ul>
+                    <ul role="list">
                         <li>扫描所有已安装应用，按来源、占用空间、最后使用时间排序</li>
                         <li>选择需要卸载的目标，配置静默参数与清理策略</li>
                         <li>执行批量卸载，自动清理注册表、文件夹、计划任务等残留</li>
@@ -290,7 +317,7 @@
                     </ul>
                 </div>
 
-                <div class="terminal reveal" data-delay="1">
+                <div class="terminal reveal" data-delay="1" aria-hidden="true">
                     <div class="terminal-bar">
                         <span class="term-dot red"></span>
                         <span class="term-dot yellow"></span>
@@ -319,7 +346,7 @@
     </section>
 
     <!-- Download -->
-    <section class="download" id="download">
+    <section class="download" id="download" tabindex="-1">
         <div class="container">
             <div class="section-head reveal">
                 <div class="section-num">// 04 — DOWNLOAD</div>
@@ -363,17 +390,17 @@
             <div class="download-sources reveal">
                 <div class="sources-label">// 镜像源</div>
                 <div class="sources-list">
-                    <a href="https://dappcdn.com/download/utilities/bulk-crap-uninstaller" target="_blank">↓ dAppCDN</a>
-                    <a href="https://sourceforge.net/projects/bulk-crap-uninstaller/" target="_blank">↓ SourceForge</a>
-                    <a href="https://www.fosshub.com/Bulk-Crap-Uninstaller.html" target="_blank">↓ FossHub</a>
-                    <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/actions/workflows/ci.yaml" target="_blank">↓ 每日构建版</a>
+                    <a href="https://dappcdn.com/download/utilities/bulk-crap-uninstaller" target="_blank" rel="noopener">↓ dAppCDN</a>
+                    <a href="https://sourceforge.net/projects/bulk-crap-uninstaller/" target="_blank" rel="noopener">↓ SourceForge</a>
+                    <a href="https://www.fosshub.com/Bulk-Crap-Uninstaller.html" target="_blank" rel="noopener">↓ FossHub</a>
+                    <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/actions/workflows/ci.yaml" target="_blank" rel="noopener">↓ 每日构建版</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Requirements -->
-    <section class="requirements" id="requirements">
+    <section class="requirements" id="requirements" tabindex="-1">
         <div class="container">
             <div class="section-head reveal">
                 <div class="section-num">// 05 — SYSTEM</div>
@@ -386,7 +413,7 @@
                 <div class="req-card reveal">
                     <div class="req-version" data-version>VERSION · V6.3 · LATEST</div>
                     <h3>BCU <span class="italic">v6</span></h3>
-                    <ul class="req-list">
+                    <ul class="req-list" role="list">
                         <li><span><strong>最低操作系统</strong>Windows 10</span></li>
                         <li><span><strong>运行时</strong>.NET 8 桌面运行时（便携版不需要）</span></li>
                         <li><span><strong>注意</strong>由于支持的系统都没有 x86 版本，v6 不再包含 x86 构建</span></li>
@@ -397,7 +424,7 @@
                 <div class="req-card reveal" data-delay="1">
                     <div class="req-version">VERSION · V5 · LEGACY</div>
                     <h3>BCU <span class="italic">v5</span></h3>
-                    <ul class="req-list">
+                    <ul class="req-list" role="list">
                         <li><span><strong>最低操作系统</strong>Windows 7 SP1 + 平台更新</span></li>
                         <li><span><strong>所需补丁</strong>KB2670838, KB2533623 等</span></li>
                         <li><span><strong>运行时</strong>.NET 6 桌面运行时（便携版不需要）</span></li>
@@ -409,7 +436,7 @@
                 <div class="req-card reveal" data-delay="2">
                     <div class="req-version">VERSION · V1-V4 · ARCHIVE</div>
                     <h3>BCU <span class="italic">legacy</span></h3>
-                    <ul class="req-list">
+                    <ul class="req-list" role="list">
                         <li><span><strong>最低操作系统</strong>Windows XP</span></li>
                         <li><span><strong>运行时</strong>.NET Framework 4.5</span></li>
                         <li><span><strong>替代方案</strong>3.5 上可运行但功能受限</span></li>
@@ -422,10 +449,10 @@
     </section>
 
     <!-- Contribute -->
-    <section class="contribute" id="contribute">
+    <section class="contribute" id="contribute" tabindex="-1">
         <div class="container">
             <div class="contribute-inner">
-                <div class="section-num reveal" style="justify-content: center; margin-bottom: 24px;">// 06 — CONTRIBUTE</div>
+                <div class="section-num reveal contribute-head">// 06 — CONTRIBUTE</div>
                 <h2 class="section-title reveal">
                     <span class="split-line"><span>加入 <em>开源</em>，</span></span>
                     <span class="split-line" data-delay="1"><span>让它更<em>好</em>。</span></span>
@@ -435,12 +462,13 @@
                     开发在 Visual Studio 2022 上进行，安装程序使用 InnoSetup v6.4 编译。
                 </p>
                 <div class="contribute-actions reveal" data-delay="3">
-                    <a href="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/CONTRIBUTING.md" class="btn btn-primary" target="_blank">阅读贡献指南</a>
-                    <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller" class="btn btn-ghost" target="_blank">访问 GitHub 仓库</a>
+                    <a href="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/CONTRIBUTING.md" class="btn btn-primary" target="_blank" rel="noopener">阅读贡献指南</a>
+                    <a href="https://github.com/Klocman/Bulk-Crap-Uninstaller" class="btn btn-ghost" target="_blank" rel="noopener">访问 GitHub 仓库</a>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer>
@@ -452,27 +480,27 @@
                 </div>
                 <div class="foot-col">
                     <h4>产品</h4>
-                    <ul>
+                    <ul role="list">
                         <li><a href="#download">下载</a></li>
                         <li><a href="#features">功能</a></li>
                         <li><a href="#requirements">系统要求</a></li>
-                        <li><a href="https://www.bcuninstaller.com/" target="_blank">官方主页</a></li>
+                        <li><a href="https://www.bcuninstaller.com/" target="_blank" rel="noopener">官方主页</a></li>
                     </ul>
                 </div>
                 <div class="foot-col">
                     <h4>资源</h4>
-                    <ul>
-                        <li><a href="https://htmlpreview.github.io/?https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/doc/BCU_manual.html" target="_blank">在线文档</a></li>
-                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/issues/new" target="_blank">提交问题</a></li>
-                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/discussions/289" target="_blank">寻找维护者</a></li>
+                    <ul role="list">
+                        <li><a href="https://htmlpreview.github.io/?https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/doc/BCU_manual.html" target="_blank" rel="noopener">在线文档</a></li>
+                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/issues/new" target="_blank" rel="noopener">提交问题</a></li>
+                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/discussions/289" target="_blank" rel="noopener">寻找维护者</a></li>
                     </ul>
                 </div>
                 <div class="foot-col">
                     <h4>项目</h4>
-                    <ul>
-                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller" target="_blank">GitHub 仓库</a></li>
-                        <li><a href="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/CONTRIBUTING.md" target="_blank">贡献指南</a></li>
-                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/Licence.txt" target="_blank">许可证</a></li>
+                    <ul role="list">
+                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller" target="_blank" rel="noopener">GitHub 仓库</a></li>
+                        <li><a href="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a></li>
+                        <li><a href="https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/Licence.txt" target="_blank" rel="noopener">许可证</a></li>
                     </ul>
                 </div>
             </div>
@@ -487,6 +515,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
